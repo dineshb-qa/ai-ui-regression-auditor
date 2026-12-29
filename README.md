@@ -9,8 +9,9 @@ Built with AI assistance in [Kiro](https://kiro.dev). The comparison logic lives
 Kiro skill (`.kiro/skills/ui-regression-auditor`) and the report pipeline is a set of
 small scripts in `scripts/`.
 
-**[Open the demo report](docs/demo-report.html)** (download and open in a browser, or
-view it on GitHub Pages if you enable Pages for the `docs/` folder).
+**[View the live demo report](https://dineshb-qa.github.io/ai-ui-regression-auditor/)** (hosted on GitHub Pages).
+
+The same file is in the repo at [docs/index.html](docs/index.html) if you prefer to download it.
 
 ![Annotated finding: faint Print button](docs/preview-annotated.png)
 
@@ -279,7 +280,7 @@ substitute `capture` for the manual capture + `import`.) `archive` keeps `findin
 ```
 config.json                 old/new base URLs + viewport
 demo/                       two static demo pages + capture script (npm run demo:capture)
-docs/                       demo report + preview image used by this README
+docs/                       demo report (GitHub Pages site) + preview image used by this README
 scripts/import.mjs          mode A: copy a manual screenshot in with correct naming
 scripts/login.mjs           mode B: manual login -> saves auth/<env>.json (session apps only)
 scripts/capture.mjs         mode B: screenshot using the saved session (session apps only)
