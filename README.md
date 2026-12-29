@@ -52,6 +52,20 @@ To produce the findings for your own screens, open the project in Kiro and ask:
 /ui-regression-auditor Audit the "dashboard" screen. OLD: screenshots/old/<file>.png  NEW: screenshots/new/<file>.png
 ```
 
+## Use it in Kiro
+
+**Full workflow (recommended):** clone this repo and open the folder in Kiro. The skill in
+`.kiro/skills` loads automatically, and the scripts it calls are already there.
+
+**Comparison skill only:** in Kiro, open Agent Steering & Skills, click **+**, choose
+**Import a skill**, then **Import skill from a repository URL**, and paste:
+
+```
+https://github.com/dineshb-qa/ai-ui-regression-auditor/tree/main/.kiro/skills/ui-regression-auditor
+```
+
+This copies the skill without the scripts, so the report steps (`npm run build-report`,
+`annotate`, `shareable`) will not work unless you also have this repo's `scripts/` folder.
 ## Requirements
 
 - Node.js 20.9 or later (required by `sharp` and Playwright)

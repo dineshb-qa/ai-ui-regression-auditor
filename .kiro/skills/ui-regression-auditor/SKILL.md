@@ -237,8 +237,9 @@ These exist so the audit stays fast and the derived artifacts are reproducible. 
 them in the summary when relevant; do not run them as part of the audit:
 
 - `npm run annotate -- <screen>` — draws severity-colored boxes from `annotations.json`
-  onto screenshot copies, writing `reports/<screen>/<basename>.annotated.png`. It does
-  not modify the reports.
+  onto screenshot copies, writing one image per finding,
+  `reports/<screen>/<screen>-<id>.<old|new>.annotated.png`. It does not modify the
+  reports.
 - `npm run shareable -- <screen>` — builds the self-contained reader report for people
   outside the project, `reports/<screen>/<screen>-audit.shareable.html`. It drops
   internal wording, shows plain-language types (Issue / Recommendation / Improvement /
