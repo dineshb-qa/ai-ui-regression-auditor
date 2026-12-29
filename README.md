@@ -205,7 +205,7 @@ npm run build-report -- dashboard
 It assigns IDs by order (`DASHBOARD-001`, `-002`, …), validates the schema and severity
 order, resolves cross-references, and rewrites the md, html, csv and annotations.json
 together. The format is documented at the top of `scripts/build-report.mjs`. After a
-rebuild, re-run `annotate` (step 4) and, if used, `shareable` (step 6).
+rebuild, re-run `annotate` (step 4) and, if used, `shareable` (step 5).
 
 > **ID prefix for multi-word screens.** The ID prefix is the screen name uppercased with
 > every run of non-alphanumeric characters turned into `_`. So `user-settings` produces
