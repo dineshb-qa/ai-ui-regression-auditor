@@ -1,0 +1,21 @@
+{
+  "name": "ai-ui-regression-auditor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Manual-first, AI-assisted UI regression audit: compare OLD and NEW screenshots and generate Markdown, HTML and CSV reports.",
+  "scripts": {
+    "login": "node scripts/login.mjs",
+    "capture": "node scripts/capture.mjs",
+    "import": "node scripts/import.mjs",
+    "annotate": "node scripts/annotate.mjs",
+    "build-report": "node scripts/build-report.mjs",
+    "shareable": "node scripts/shareable.mjs",
+    "archive": "node scripts/archive.mjs",
+    "demo:capture": "node demo/capture-demo.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1",
+    "sharp": "0.35.5"
+  }
+}

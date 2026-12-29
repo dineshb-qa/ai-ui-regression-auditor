@@ -1,0 +1,305 @@
+{
+  "findings": [
+    {
+      "title": "Print button text hard to read",
+      "category": "accessibility",
+      "severity": "medium",
+      "verification_status": "confirmed-visual",
+      "old": "Print shows blue text on a blue outline, clearly readable.",
+      "new": "Print shows very pale grey text on a pale grey outline and looks disabled.",
+      "note": "Users may not notice the button or may think it cannot be clicked.",
+      "confidence": "high",
+      "suggested_fix": "Raise the Print label contrast toward WCAG AA (4.5:1) and keep it distinct from Export Data. If it is meant to be disabled, show a reason.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ]
+      ],
+      "box": {
+        "target": "new",
+        "rect": {
+          "x": 270,
+          "y": 630,
+          "width": 67,
+          "height": 38
+        },
+        "label": "faint Print button"
+      }
+    },
+    {
+      "title": "Open Tickets card missing",
+      "category": "element-missing",
+      "severity": "medium",
+      "verification_status": "confirmed-visual",
+      "old": "Four summary cards: Total Users, Active Today, New Signups and Open Tickets (9).",
+      "new": "Three summary cards. Open Tickets is not shown.",
+      "note": "It may have been removed on purpose or moved elsewhere.",
+      "confidence": "high",
+      "suggested_fix": "Confirm with the product owner whether Open Tickets was removed on purpose. If not, restore the card.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ]
+      ],
+      "box": {
+        "target": "old",
+        "rect": {
+          "x": 1016,
+          "y": 161,
+          "width": 272,
+          "height": 87
+        },
+        "label": "Open Tickets card"
+      }
+    },
+    {
+      "title": "Help link missing from top menu",
+      "category": "element-missing",
+      "severity": "low",
+      "verification_status": "confirmed-visual",
+      "old": "The top menu shows Dashboard, Reports, Settings and Help.",
+      "new": "The top menu shows Dashboard, Reports and Settings. Help is not shown.",
+      "note": "The top menu is the main way to find help. See also the footer Help link.",
+      "confidence": "high",
+      "suggested_fix": "Confirm whether Help moved elsewhere. If not, restore it in the top menu.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ]
+      ],
+      "box": {
+        "target": "old",
+        "rect": {
+          "x": 1366,
+          "y": 14,
+          "width": 56,
+          "height": 28
+        },
+        "label": "Help in top menu"
+      }
+    },
+    {
+      "title": "Help link missing from footer",
+      "category": "element-missing",
+      "severity": "low",
+      "verification_status": "confirmed-visual",
+      "old": "The footer shows Help, Privacy Policy and Terms of Service.",
+      "new": "The footer shows Privacy Policy and Terms of Service. Help is not shown.",
+      "note": "Users have no visible way to reach help from this page. See also the top menu.",
+      "confidence": "high",
+      "suggested_fix": "Confirm whether Help moved elsewhere. If not, restore it in the footer.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ]
+      ],
+      "box": {
+        "target": "old",
+        "rect": {
+          "x": 596,
+          "y": 656,
+          "width": 36,
+          "height": 20
+        },
+        "label": "Help in footer"
+      }
+    },
+    {
+      "title": "Amount column renamed to Total",
+      "category": "content",
+      "severity": "low",
+      "verification_status": "confirmed-visual",
+      "old": "The Recent Orders column is called Amount.",
+      "new": "The same column is called Total.",
+      "note": "Other labels on the page are unchanged, so the rename may be unintended.",
+      "confidence": "high",
+      "suggested_fix": "Confirm the new column name is intended and matches the wording used on other screens.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ]
+      ],
+      "box": {
+        "target": "new",
+        "rect": {
+          "x": 858,
+          "y": 408,
+          "width": 56,
+          "height": 20
+        },
+        "label": "Total column heading"
+      }
+    },
+    {
+      "title": "Order #1041 shows Pending instead of Paid",
+      "category": "content",
+      "severity": "low",
+      "verification_status": "needs-manual-verification",
+      "old": "Order #1041 shows a green Paid label.",
+      "new": "Order #1041 shows a yellow Pending label.",
+      "note": "This may be different test data rather than a UI change.",
+      "confidence": "medium",
+      "suggested_fix": "Open order #1041 in both versions and check that the stored status is the same.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ]
+      ],
+      "box": {
+        "target": "new",
+        "rect": {
+          "x": 1056,
+          "y": 482,
+          "width": 66,
+          "height": 20
+        },
+        "label": "Pending label"
+      }
+    },
+    {
+      "title": "New announcement banner added",
+      "category": "element-added",
+      "severity": "info",
+      "verification_status": "confirmed-visual",
+      "old": null,
+      "new": "A light teal banner says \"New: Weekly summary emails are now available in Settings.\" It pushes the cards and table down.",
+      "note": "Looks like an intentional addition.",
+      "confidence": "high",
+      "suggested_fix": "No action needed. Check that the banner can be closed and that it does not hide content on shorter screens.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ]
+      ],
+      "box": {
+        "target": "new",
+        "rect": {
+          "x": 152,
+          "y": 161,
+          "width": 1136,
+          "height": 42
+        },
+        "label": "new banner"
+      }
+    },
+    {
+      "title": "Colour theme changed from navy to teal",
+      "category": "content",
+      "severity": "info",
+      "verification_status": "confirmed-visual",
+      "old": "Top bar and Export Data button are navy and blue. Cards have square corners.",
+      "new": "Top bar and Export Data button are teal. Cards and the table panel have rounder corners.",
+      "note": "Looks like an intentional restyle.",
+      "confidence": "high",
+      "suggested_fix": "No action needed if the new theme is approved.",
+      "evidence": [
+        "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+        "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+      ],
+      "figures": [
+        [
+          "OLD",
+          "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          false
+        ],
+        [
+          "NEW",
+          "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+          true
+        ]
+      ],
+      "box": {
+        "target": "new",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 55
+        },
+        "label": "teal top bar"
+      }
+    }
+  ],
+  "images": {
+    "new": "screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",
+    "old": "screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png"
+  },
+  "screen": "demo-dashboard"
+}

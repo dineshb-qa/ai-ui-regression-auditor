@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI Regression Audit — {{SCREEN}}</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 2rem;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    h1 { margin-bottom: .25rem; }
+    h2 { margin-top: 2rem; }
+
+    .meta {
+      color: #555;
+      font-size: .9rem;
+      margin-bottom: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .meta code {
+      background: #f2f2f2;
+      padding: .1rem .3rem;
+      border-radius: 3px;
+    }
+
+    .note {
+      background: #fff8e1;
+      border-left: 4px solid #f5a623;
+      padding: .6rem .8rem;
+      margin: 1rem 0;
+      font-size: .9rem;
+    }
+
+    .counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem 1rem;
+      margin: 1rem 0;
+    }
+
+    .counts span { font-weight: 600; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 1rem;
+      font-size: .88rem;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: .65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #f7f7f7; }
+
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .sev-critical { color: #b00020; font-weight: 700; }
+    .sev-high { color: #d84315; font-weight: 600; }
+    .sev-medium { color: #ef6c00; }
+    .sev-low, .sev-info { color: #555; }
+
+    /* Description cell: short labeled points (OLD / NEW / Note). */
+    .desc { margin: 0; padding-left: 1.1rem; }
+    .desc li { margin: 0 0 .35rem; }
+    .desc li:last-child { margin-bottom: 0; }
+
+    .evidence {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: .75rem;
+      min-width: 280px;
+    }
+
+    .evidence figure {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .evidence figcaption {
+      font-size: .8rem;
+      font-weight: 600;
+      margin-bottom: .3rem;
+    }
+
+    .evidence .thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+      object-position: top;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #fff;
+      cursor: zoom-in;
+    }
+
+    .evidence a {
+      color: #175cd3;
+      overflow-wrap: anywhere;
+    }
+
+    /* Optional screen recording. Spans the full evidence width and uses the
+       browser's native controls (play, seek, fullscreen), so no JavaScript or
+       lightbox is needed. */
+    .evidence .video { grid-column: 1 / -1; }
+
+    .evidence video {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #000;
+    }
+
+    .empty {
+      padding: 1rem;
+      color: #555;
+      background: #f7f7f7;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    /* CSS-only lightbox: no JavaScript, so it also works in the shareable report
+       and in viewers that strip scripts. Clicking a thumbnail jumps to the overlay
+       via :target; the overlay image is shown at natural size inside a scrollable,
+       zoomable box. Click the backdrop or the close button to dismiss. */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, .85);
+      padding: 2.5rem 1rem 1rem;
+      overflow: auto;
+      text-align: center;
+    }
+
+    .lightbox:target { display: block; }
+
+    .lightbox img {
+      max-width: none;          /* allow full natural size for zoom/scroll */
+      border: 1px solid #333;
+      background: #fff;
+      cursor: zoom-out;
+    }
+
+    .lightbox .lb-close {
+      position: fixed;
+      top: .6rem;
+      right: 1rem;
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .lightbox .lb-caption {
+      position: fixed;
+      top: .8rem;
+      left: 1rem;
+      color: #fff;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 900px) {
+      body { margin: 1rem; }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      .evidence {
+        grid-template-columns: 1fr;
+        min-width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>UI Regression Audit — {{SCREEN}}</h1>
+
+  <div class="meta">
+    Generated: {{GENERATED_AT}}<br />
+    OLD (baseline): <code>{{OLD_IMAGE}}</code><br />
+    NEW: <code>{{NEW_IMAGE}}</code>
+  </div>
+
+  <div class="counts">
+    <span>Total: {{COUNT_TOTAL}}</span>
+    <span>Confirmed: {{COUNT_CONFIRMED}}</span>
+    <span>Suspected: {{COUNT_SUSPECTED}}</span>
+    <span>Recommendations: {{COUNT_RECOMMENDATION}}</span>
+  </div>
+
+  <div class="note">
+    OLD is the baseline for existing behavior, not the standard of correctness.
+    Screenshot comparisons cannot confirm functionality works or fails.
+    Suspected regressions require manual verification.
+  </div>
+
+  <div id="findings-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Severity</th>
+          <th>Description</th>
+          <th>Evidence</th>
+          <th>Confidence</th>
+          <th>Verification</th>
+          <th>Suggested fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- FINDING_ROW_START -->
+        <tr id="row-{{id}}">
+          <td>{{id}}</td>
+          <td>{{title}}</td>
+          <td>{{category}}</td>
+          <td class="sev-{{severity}}">{{severity}}</td>
+          <td>
+            <ul class="desc">
+              <li><strong>OLD:</strong> {{description_old}}</li>
+              <li><strong>NEW:</strong> {{description_new}}</li>
+              <li><strong>Note:</strong> {{description_note}}</li>
+            </ul>
+          </td>
+          <td>
+            <!--
+              Evidence cell. Emit one <figure> per relevant image.
+              OLD = original screenshot (reference, usually not boxed).
+              NEW = this finding's annotated image when a box exists for it
+                    (reports/<screen>/<screen>-<id>.new.annotated.png, a sibling file,
+                    so reference it by filename only); otherwise the original NEW path.
+              For element-missing findings, box OLD instead (<id>.old.annotated.png).
+              Each thumbnail links to its own CSS-only lightbox overlay for full-size
+              zoom. {{lb_target}} must be unique per image, e.g. lb-<id>-old / lb-<id>-new.
+              `npm run shareable` later rewrites every src/href to embedded data URIs.
+            -->
+            <div class="evidence">
+              <!-- EVIDENCE_FIGURE_START -->
+              <figure>
+                <figcaption>{{evidence_caption}}</figcaption>
+                <a href="#{{lb_target}}"><img class="thumb" src="{{evidence_src}}" alt="{{id}} {{evidence_caption}}" /></a>
+              </figure>
+              <!-- EVIDENCE_FIGURE_END -->
+              <!-- EVIDENCE_VIDEO_START (optional, only when a recording was supplied) -->
+              <figure class="video">
+                <figcaption>{{video_caption}}</figcaption>
+                <video controls preload="metadata" src="{{video_src}}" aria-label="{{id}} {{video_caption}}">
+                  Your viewer cannot play this recording. File: {{video_src}}
+                </video>
+              </figure>
+              <!-- EVIDENCE_VIDEO_END -->
+            </div>
+            <!-- LIGHTBOX_START -->
+            <div class="lightbox" id="{{lb_target}}">
+              <a class="lb-close" href="#row-{{id}}" title="Close">&times;</a>
+              <span class="lb-caption">{{id}} — {{evidence_caption}}</span>
+              <a href="#row-{{id}}"><img src="{{evidence_src}}" alt="{{id}} {{evidence_caption}} full size" /></a>
+            </div>
+            <!-- LIGHTBOX_END -->
+          </td>
+          <td>{{confidence}}</td>
+          <td>{{verification_status}}</td>
+          <td>{{suggested_fix}}</td>
+        </tr>
+        <!-- FINDING_ROW_END -->
+      </tbody>
+    </table>
+  </div>
+
+  <!--
+    Progressive enhancement for the lightbox.
+    Without JavaScript the lightbox is CSS-only: a thumbnail opens it via :target,
+    and closing jumps back to the finding's own row (#row-<id>), not the top.
+    With JavaScript (below) the hash is never changed, so the page does not scroll
+    at all: overlays open and close with a class, and the scroll position is kept.
+    Close with ×, a click on the image or backdrop, or Escape.
+  -->
+  <style>
+    .lightbox.open { display: block; }
+    body.lb-lock { overflow: hidden; }
+  </style>
+  <script>
+    (function () {
+      var openBox = null;
+      function close() {
+        if (!openBox) return;
+        openBox.classList.remove("open");
+        document.body.classList.remove("lb-lock");
+        openBox = null;
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a") : null;
+        var href = a && a.getAttribute("href");
+        // Thumbnail -> open its overlay without touching the URL hash.
+        if (href && href.indexOf("#lb-") === 0) {
+          var box = document.getElementById(href.slice(1));
+          if (box && box.classList.contains("lightbox")) {
+            e.preventDefault();
+            close();
+            box.classList.add("open");
+            document.body.classList.add("lb-lock");
+            openBox = box;
+            return;
+          }
+        }
+        // Inside an open overlay: ×, the image link, or the backdrop closes it.
+        if (openBox && (openBox.contains(e.target) || e.target === openBox)) {
+          e.preventDefault();
+          close();
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" || e.key === "Esc") close();
+      });
+    })();
+  </script>
+</body>
+</html>

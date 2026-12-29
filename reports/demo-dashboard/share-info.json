@@ -1,0 +1,22 @@
+{
+  "title": "Demo dashboard: OLD vs NEW UI comparison",
+  "subtitle": "Acme Analytics dashboard (bundled demo pages)",
+  "reportDate": "29 Dec 2026",
+  "unverified": [
+    "DEMO_DASHBOARD-006"
+  ],
+  "improvements": [
+    "DEMO_DASHBOARD-007",
+    "DEMO_DASHBOARD-008"
+  ],
+  "environments": [
+    {
+      "label": "OLD UI",
+      "url": "demo/old/index.html"
+    },
+    {
+      "label": "NEW UI",
+      "url": "demo/new/index.html"
+    }
+  ]
+}

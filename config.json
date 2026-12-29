@@ -1,0 +1,12 @@
+{
+  "environments": {
+    "old": {
+      "baseUrl": "https://old.example.com/login"
+    },
+    "new": {
+      "baseUrl": "https://new.example.com/login"
+    }
+  },
+  "viewport": { "width": 1440, "height": 900 },
+  "fullPage": true
+}

@@ -1,0 +1,32 @@
+﻿id,screen,title,category,severity,description,evidence,confidence,verification_status,suggested_fix
+DEMO_DASHBOARD-001,demo-dashboard,Print button text hard to read,accessibility,medium,"• OLD: Print shows blue text on a blue outline, clearly readable.
+• NEW: Print shows very pale grey text on a pale grey outline and looks disabled.
+• Note: Users may not notice the button or may think it cannot be clicked.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",high,confirmed-visual,"Raise the Print label contrast toward WCAG AA (4.5:1) and keep it distinct from Export Data. If it is meant to be disabled, show a reason."
+DEMO_DASHBOARD-002,demo-dashboard,Open Tickets card missing,element-missing,medium,"• OLD: Four summary cards: Total Users, Active Today, New Signups and Open Tickets (9).
+• NEW: Three summary cards. Open Tickets is not shown.
+• Note: It may have been removed on purpose or moved elsewhere.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",high,confirmed-visual,"Confirm with the product owner whether Open Tickets was removed on purpose. If not, restore the card."
+DEMO_DASHBOARD-003,demo-dashboard,Help link missing from top menu,element-missing,low,"• OLD: The top menu shows Dashboard, Reports, Settings and Help.
+• NEW: The top menu shows Dashboard, Reports and Settings. Help is not shown.
+• Note: The top menu is the main way to find help. See also the footer Help link.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",high,confirmed-visual,"Confirm whether Help moved elsewhere. If not, restore it in the top menu."
+DEMO_DASHBOARD-004,demo-dashboard,Help link missing from footer,element-missing,low,"• OLD: The footer shows Help, Privacy Policy and Terms of Service.
+• NEW: The footer shows Privacy Policy and Terms of Service. Help is not shown.
+• Note: Users have no visible way to reach help from this page. See also the top menu.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",high,confirmed-visual,"Confirm whether Help moved elsewhere. If not, restore it in the footer."
+DEMO_DASHBOARD-005,demo-dashboard,Amount column renamed to Total,content,low,"• OLD: The Recent Orders column is called Amount.
+• NEW: The same column is called Total.
+• Note: Other labels on the page are unchanged, so the rename may be unintended.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",high,confirmed-visual,Confirm the new column name is intended and matches the wording used on other screens.
+DEMO_DASHBOARD-006,demo-dashboard,Order #1041 shows Pending instead of Paid,content,low,"• OLD: Order #1041 shows a green Paid label.
+• NEW: Order #1041 shows a yellow Pending label.
+• Note: This may be different test data rather than a UI change.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",medium,needs-manual-verification,Open order #1041 in both versions and check that the stored status is the same.
+DEMO_DASHBOARD-007,demo-dashboard,New announcement banner added,element-added,info,"• NEW: A light teal banner says ""New: Weekly summary emails are now available in Settings."" It pushes the cards and table down.
+• Note: Looks like an intentional addition.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",high,confirmed-visual,No action needed. Check that the banner can be closed and that it does not hide content on shorter screens.
+DEMO_DASHBOARD-008,demo-dashboard,Colour theme changed from navy to teal,content,info,"• OLD: Top bar and Export Data button are navy and blue. Cards have square corners.
+• NEW: Top bar and Export Data button are teal. Cards and the table panel have rounder corners.
+• Note: Looks like an intentional restyle.","screenshots/old/demo-dashboard_2026-12-29T09-08-19-110Z.png
+screenshots/new/demo-dashboard_2026-12-29T09-08-19-110Z.png",high,confirmed-visual,No action needed if the new theme is approved.

@@ -1,0 +1,21 @@
+node_modules/
+auth/
+
+# Your own captures stay local. The bundled demo screenshots are tracked.
+screenshots/old/*
+screenshots/new/*
+!screenshots/old/demo-dashboard_*.png
+!screenshots/new/demo-dashboard_*.png
+!screenshots/.gitkeep
+recordings/
+
+# Regenerable report artifacts. Tracked: findings.json, share-info.json, *-audit.md,
+# *-audit.csv, *-audit.shareable.html and history/.
+reports/*/*.annotated.png
+reports/*/*-audit.html
+reports/*/annotations.json
+
+# Keep real audits out of the repo; only the demo report is published.
+reports/*
+!reports/.gitkeep
+!reports/demo-dashboard/
