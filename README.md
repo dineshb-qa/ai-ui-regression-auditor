@@ -54,7 +54,7 @@ To produce the findings for your own screens, open the project in Kiro and ask:
 
 ## Requirements
 
-- Node.js 18 or later
+- Node.js 20.9 or later (required by `sharp` and Playwright)
 - Kiro (or another agent that can load the skill in `.kiro/skills`) for the AI comparison step
 
 ## One-time install
@@ -94,15 +94,16 @@ named `<screen>_<timestamp>.png`.
   `localStorage` but not `sessionStorage`. If your app keeps its token in
   `sessionStorage`, a restored session is logged out and captures land on the login page.
   Use mode A for those apps.
+
 ## Capture consistency (read this before comparing)
 
 A vision comparison is only fair if both screenshots are captured the same way.
 Differences caused by *how* you captured — not by the UI — read as false regressions.
 
-- **Match the browser width and zoom** for OLD and NEW (zoom at 100%). The new UI
-  reflows to fit the window and has no horizontal scroll, so a wider capture makes
-  everything render larger. If OLD and NEW are captured at different widths, a widget
-  can look bigger/smaller purely as a capture artifact.
+- **Match the browser width and zoom** for OLD and NEW (zoom at 100%). If the NEW UI
+  reflows to fit the window, a wider capture makes everything render larger. If OLD
+  and NEW are captured at different widths, a widget can look bigger or smaller purely
+  as a capture artifact.
 - **Use the same full-page method** for both environments.
 - **Same logged-in account / data** where possible.
 
@@ -147,7 +148,7 @@ delete recordings.
 
 ### (Mode B — automated capture with a saved session, only if the app supports it)
 
-Skip this if your app keeps its login token in sessionStorage. For apps where `storageState` persists auth:
+Skip this if your app keeps its login token in `sessionStorage`. Use it only for apps where `storageState` persists auth:
 
 ```powershell
 npm run login   -- old           # saves auth/old.json
@@ -224,7 +225,8 @@ and it does not touch the reports.
 npm run annotate -- dashboard
 ```
 
-Writes `reports/dashboard/<basename>.annotated.png`. The HTML report already points its
+Writes one image per finding, `reports/dashboard/dashboard-<ID>.<old|new>.annotated.png`.
+The HTML report already points its
 evidence images at these annotated copies, so they light up once generated. Boxes are
 approximate locators ("look here"), not pixel-perfect measurements.
 
@@ -289,12 +291,13 @@ scripts/annotate.mjs        draws finding boxes from annotations.json (uses shar
 scripts/shareable.mjs       builds the self-contained reader report (images + recordings inlined)
 scripts/archive.mjs         archives the shared report + cleans up before a re-audit
 auth/                       saved sessions (gitignored; unused in mode A)
-screenshots/old , /new      captured PNGs (gitignored)
+screenshots/old , /new      captured PNGs (gitignored, except the bundled demo pair)
 recordings/old , /new , /both  optional WEBM/MP4 screen recordings (gitignored)
 reports/<screen>/findings.json    single source of truth for the report (build-report input)
 reports/<screen>/share-info.json  reader-report header + type overrides (shareable input)
 reports/<screen>/           current md/html/csv + annotations.json + annotated + shareable
 reports/<screen>/history/   past runs: <screen>-audit_<timestamp>.{shareable.html,md,csv}
+.kiro/steering/             audit conventions the AI follows (edit to match your team)
 .kiro/skills/
   ui-regression-auditor/    the comparison skill (SKILL.md, assets/, references/)
 ```
@@ -304,11 +307,11 @@ reports/<screen>/history/   past runs: <screen>-audit_<timestamp>.{shareable.htm
 - Authentication stays manual; no credentials are stored in code.
 - `auth/`, `screenshots/` and `recordings/` are gitignored so credentials and large
   binaries stay local.
-- Inside `reports/<screen>/`, the regenerable files are also gitignored: the annotated
-  PNGs, the working `<screen>-audit.html` (its images link by path, so it breaks without
-  the screenshots) and `annotations.json` (rebuilt from `findings.json`). What stays
-  tracked: `findings.json`, `share-info.json`, `<screen>-audit.md`, `<screen>-audit.csv`,
-  `<screen>-audit.shareable.html` and `history/`. Run `build-report`, `annotate` and
-  `shareable` locally to regenerate the rest.
-
-
+- `reports/` is gitignored except `reports/demo-dashboard/`, so your own audits stay
+  local. To commit them, remove the `reports/*` rule at the bottom of `.gitignore`.
+- Inside `reports/<screen>/`, the regenerable files are gitignored: the annotated PNGs,
+  the working `<screen>-audit.html` (its images link by path, so it breaks without the
+  screenshots) and `annotations.json` (rebuilt from `findings.json`). The demo report
+  tracks `findings.json`, `share-info.json`, `<screen>-audit.md`, `<screen>-audit.csv`
+  and `<screen>-audit.shareable.html`. Run `build-report`, `annotate` and `shareable`
+  locally to regenerate the rest.
